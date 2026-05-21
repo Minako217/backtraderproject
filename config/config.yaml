@@ -1,0 +1,40 @@
+# 回测参数
+backtest:
+  start_date: "2020-01-01"
+  end_date: "2024-12-31"
+  initial_cash: 1000000
+  commission: 0.0003
+  slippage: 0.001
+
+# 策略参数
+strategy:
+  rebalance_period: "monthly"   # weekly / monthly
+  top_n: 20
+  position_pct: 0.05            # 每只标的目标仓位（5%）
+
+# 因子配置（权重之和建议为 1）
+factors:
+  - name: momentum              # N 日动量
+    weight: 0.20
+    lookback: 20
+  - name: market_cap            # 流通市值（小市值得分高）
+    weight: 0.15
+  - name: pe                    # 低 PE 得分高
+    weight: 0.15
+    pe_cap: 200
+  - name: pb                    # 低 PB 得分高
+    weight: 0.10
+    pb_cap: 20
+  - name: roe                   # 高 ROE 得分高
+    weight: 0.20
+  - name: volatility            # 低波动得分高
+    weight: 0.10
+    lookback: 20
+  - name: turnover              # 低换手得分高
+    weight: 0.10
+    lookback: 20
+
+# 股票池
+universe:
+  source: "akshare"             # akshare 拉取沪深300成分股
+  path: "data/universe.csv"
